@@ -1,0 +1,8 @@
+# Netlify build settings. Netlify detects Next.js and sets up the runtime automatically.
+[build]
+  # Apply any new database changes, then build the site.
+  command = "npx prisma migrate deploy && npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "22"

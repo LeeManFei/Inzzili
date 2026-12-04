@@ -1,26 +1,122 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@custom-variant dark (&:is(.dark *));
+
+/* Brand colours taken from the Inzzili logo. */
+@theme {
+  --color-brass: #c9951b;
+  --color-brass-deep: #8a6410;
+  --color-brass-wash: #faf4e4;
+  --color-ink: #000000;
+  --color-stone: #57534b;
+  --color-line: #e6e0d2;
+  --color-whatsapp: #1f9d55;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-albert), "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+  --font-display: var(--font-young), "Songti SC", "Noto Serif SC", Georgia, serif;
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  --radius: 0.5rem;
+  --background: #ffffff;
+  --foreground: #000000;
+  --card: #ffffff;
+  --card-foreground: #000000;
+  --popover: #ffffff;
+  --popover-foreground: #000000;
+  --primary: #000000;
+  --primary-foreground: #ffffff;
+  --secondary: #faf4e4;
+  --secondary-foreground: #000000;
+  --muted: #f6f3ec;
+  --muted-foreground: #57534b;
+  --accent: #faf4e4;
+  --accent-foreground: #000000;
+  --destructive: #b42318;
+  --border: #e6e0d2;
+  --input: #d9d2c1;
+  --ring: #c9951b;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "kern";
+  }
+  /* Young Serif has no Chinese characters; use a bold sans for Chinese headings. */
+  html[lang="zh"] .font-display {
+    font-family: var(--font-young), "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-brass);
+    outline-offset: 2px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* The three stripes under "ANA" in the logo, used to mark the start of a section. */
+.brand-rule {
+  display: grid;
+  gap: 3px;
+  width: 4.5rem;
+}
+.brand-rule > span {
+  display: block;
+  height: 3px;
+  background: currentColor;
+}
+.brand-rule > span:last-child {
+  width: 62%;
+}
+
+/* The logo's outer ring, drawn once when the home page loads. */
+.ring-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: ring-draw 1.6s cubic-bezier(0.65, 0, 0.35, 1) 0.2s forwards;
+}
+@keyframes ring-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ring-draw {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
 }

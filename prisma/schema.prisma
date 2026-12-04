@@ -1,0 +1,132 @@
+// Database structure for the Inzzili furniture website.
+// After changing this file, run: npm run db:migrate
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  ADMIN
+  STAFF
+}
+
+enum StockStatus {
+  IN_STOCK
+  LOW_STOCK
+  OUT_OF_STOCK
+  PRE_ORDER
+}
+
+enum EnquiryStatus {
+  NEW
+  CONTACTED
+  CLOSED
+}
+
+// Admin and staff accounts. Customers do not log in.
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  name         String
+  passwordHash String
+  role         Role     @default(STAFF)
+  active       Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Category {
+  id        String    @id @default(cuid())
+  slug      String    @unique
+  nameEn    String
+  nameMs    String    @default("")
+  nameZh    String    @default("")
+  icon      String    @default("sofa")
+  sortOrder Int       @default(0)
+  products  Product[]
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+}
+
+model Product {
+  id            String         @id @default(cuid())
+  slug          String         @unique
+  sku           String?        @unique
+  nameEn        String
+  nameMs        String         @default("")
+  nameZh        String         @default("")
+  descriptionEn String         @default("")
+  descriptionMs String         @default("")
+  descriptionZh String         @default("")
+  // Prices are stored in sen (RM 1.00 = 100) to avoid rounding errors.
+  priceSen      Int?
+  salePriceSen  Int?
+  material      String         @default("")
+  dimensions    String         @default("")
+  // Comma-separated, e.g. "Grey, Beige, Navy"
+  colors        String         @default("")
+  stockStatus   StockStatus    @default(IN_STOCK)
+  featured      Boolean        @default(false)
+  published     Boolean        @default(true)
+  categoryId    String
+  category      Category       @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  images        ProductImage[]
+  enquiries     Enquiry[]
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+
+  @@index([categoryId])
+  @@index([published, featured])
+}
+
+// Uploaded photos are stored in the database, so no extra file service is needed.
+model Image {
+  id            String         @id @default(cuid())
+  mimeType      String
+  data          Bytes
+  thumb         Bytes
+  width         Int
+  height        Int
+  size          Int
+  productImages ProductImage[]
+  createdAt     DateTime       @default(now())
+}
+
+model ProductImage {
+  id        String  @id @default(cuid())
+  productId String
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  imageId   String
+  image     Image   @relation(fields: [imageId], references: [id], onDelete: Cascade)
+  sortOrder Int     @default(0)
+
+  @@index([productId])
+}
+
+model Enquiry {
+  id        String        @id @default(cuid())
+  name      String
+  phone     String
+  email     String        @default("")
+  message   String
+  locale    String        @default("en")
+  status    EnquiryStatus @default(NEW)
+  note      String        @default("")
+  productId String?
+  product   Product?      @relation(fields: [productId], references: [id], onDelete: SetNull)
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+
+  @@index([status, createdAt])
+}
+
+// Company details editable from the admin page (phone, WhatsApp, address...).
+model Setting {
+  key   String @id
+  value String
+}
