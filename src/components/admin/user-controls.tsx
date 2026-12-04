@@ -4,6 +4,7 @@ import { KeyRound, Plus } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useActionState, useState, useTransition } from "react";
 import { toast } from "sonner";
+import { resetCustomerPassword, setCustomerActive } from "@/app/actions/customers";
 import { createUser, resetUserPassword, setUserActive, setUserRole } from "@/app/actions/users";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
@@ -75,11 +76,14 @@ export function AddUserDialog() {
   );
 }
 
-export function ResetPasswordDialog({ id, name }: { id: string; name: string }) {
+/** Staff users and website customers share these controls; `kind` picks which accounts they change. */
+type AccountKind = "user" | "customer";
+
+export function ResetPasswordDialog({ id, name, kind = "user" }: { id: string; name: string; kind?: AccountKind }) {
   const t = useTranslations("admin");
   const [open, setOpen] = useState(false);
   const [state, action, pending] = useActionState<ActionResult, FormData>(
-    withToast(resetUserPassword, () => setOpen(false)),
+    withToast(kind === "customer" ? resetCustomerPassword : resetUserPassword, () => setOpen(false)),
     initialResult,
   );
 
@@ -139,8 +143,9 @@ export function UserRoleSelect({ id, role, label }: { id: string; role: "ADMIN" 
   );
 }
 
-export function ToggleActiveButton({ id, active }: { id: string; active: boolean }) {
+export function ToggleActiveButton({ id, active, kind = "user" }: { id: string; active: boolean; kind?: AccountKind }) {
   const t = useTranslations("admin.users");
+  const setActive = kind === "customer" ? setCustomerActive : setUserActive;
   const [pending, startTransition] = useTransition();
   return (
     <Button
@@ -149,7 +154,7 @@ export function ToggleActiveButton({ id, active }: { id: string; active: boolean
       disabled={pending}
       onClick={() =>
         startTransition(async () => {
-          const result = await setUserActive(id, !active);
+          const result = await setActive(id, !active);
           if (result.ok) toast.success(result.message);
           else toast.error(result.message);
         })

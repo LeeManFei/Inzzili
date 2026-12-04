@@ -17,7 +17,9 @@
     "closeMenu": "关闭菜单",
     "language": "语言",
     "skip": "跳到主要内容",
-    "main": "主导航"
+    "main": "主导航",
+    "account": "我的帐号",
+    "login": "登录"
   },
   "common": {
     "whatsapp": "WhatsApp 我们",
@@ -156,7 +158,8 @@
       "account": "我的帐号",
       "viewSite": "查看网站",
       "logout": "登出",
-      "openMenu": "打开菜单"
+      "openMenu": "打开菜单",
+      "customers": "客户"
     },
     "roles": {
       "ADMIN": "管理员",
@@ -289,7 +292,8 @@
       "deleteTitle": "删除这条询问？",
       "deleteText": "来自 {name} 的询问会被永久删除。",
       "deleted": "询问已删除",
-      "replyText": "您好 {name}，这里是 Inzzili，回复您的询问。"
+      "replyText": "您好 {name}，这里是 Inzzili，回复您的询问。",
+      "registered": "注册客户"
     },
     "enquiryStatus": {
       "NEW": "新询问",
@@ -351,6 +355,89 @@
       "wrongCurrent": "目前密码不正确。",
       "mismatch": "两次输入的新密码不一样。",
       "short": "新密码至少需要 8 个字符。"
+    },
+    "customers": {
+      "title": "客户",
+      "intro": "在网站上注册了帐号的客户。",
+      "name": "客户",
+      "joined": "注册时间",
+      "activity": "活动",
+      "enquiryCount": "{count, plural, =0 {没有询问} other {# 条询问}}",
+      "savedCount": "{count, plural, =0 {没有收藏} other {收藏 # 件}}",
+      "status": "状态",
+      "active": "启用中",
+      "inactive": "已停用",
+      "deactivate": "停用",
+      "activate": "启用",
+      "resetPassword": "重设密码",
+      "resetTitle": "重设 {name} 的密码",
+      "newPassword": "新密码",
+      "passwordChanged": "密码已更改",
+      "updated": "客户已更新",
+      "passwordShort": "密码至少需要 8 个字符。",
+      "empty": "还没有客户注册。",
+      "search": "按名字、电邮或电话搜索"
     }
+  },
+  "account": {
+    "login": "登录",
+    "register": "注册帐号",
+    "myAccount": "我的帐号",
+    "logout": "登出",
+    "loginTitle": "登录您的帐号",
+    "loginIntro": "收藏喜欢的家具，随时查看询问进度。",
+    "registerTitle": "注册帐号",
+    "registerIntro": "免费注册。收藏喜欢的家具，在同一个地方查看询问进度。",
+    "name": "名字",
+    "email": "电邮",
+    "phone": "电话号码",
+    "password": "密码",
+    "passwordHint": "至少 8 个字符。",
+    "confirmPassword": "确认密码",
+    "loginSubmit": "登录",
+    "loggingIn": "登录中…",
+    "registerSubmit": "注册帐号",
+    "registering": "注册中…",
+    "noAccount": "第一次来？",
+    "haveAccount": "已经有帐号？",
+    "loginError": "电邮或密码错误。",
+    "forgot": "忘记密码？在 WhatsApp 联系我们，我们会帮您重设。",
+    "errors": {
+      "nameRequired": "请填写您的名字。",
+      "emailInvalid": "请填写正确的电邮。",
+      "emailTaken": "这个电邮已经注册过，请直接登录。",
+      "phoneInvalid": "请填写我们可以打电话或 WhatsApp 的号码。",
+      "passwordShort": "密码至少需要 8 个字符。",
+      "passwordMismatch": "两次输入的密码不一样。",
+      "wrongCurrent": "目前密码不正确。",
+      "form": "请检查标出的栏位。"
+    },
+    "greeting": "您好，{name}",
+    "accountIntro": "您收藏的家具、询问记录和个人资料。",
+    "wishlistTitle": "收藏的家具",
+    "wishlistEmpty": "还没有收藏。在产品页点“收藏”，就会保存在这里。",
+    "browse": "浏览产品",
+    "enquiriesTitle": "我的询问",
+    "enquiriesEmpty": "还没有询问。询问产品后会显示在这里。",
+    "general": "一般询问",
+    "status": {
+      "NEW": "已收到",
+      "CONTACTED": "我们已联系您",
+      "CLOSED": "已完成"
+    },
+    "profileTitle": "个人资料",
+    "saveProfile": "保存资料",
+    "profileSaved": "资料已保存",
+    "passwordTitle": "更改密码",
+    "currentPassword": "目前密码",
+    "newPassword": "新密码",
+    "changePassword": "更改密码",
+    "passwordChanged": "密码已更改",
+    "saving": "保存中…",
+    "save": "收藏",
+    "saved": "已收藏",
+    "removeSaved": "取消收藏 {name}",
+    "addedToWishlist": "已收藏到您的帐号",
+    "removedFromWishlist": "已取消收藏"
   }
 }

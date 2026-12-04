@@ -1,6 +1,6 @@
 "use client";
 
-import { Menu } from "lucide-react";
+import { CircleUserRound, Menu } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
@@ -43,7 +43,7 @@ export function DesktopNav() {
   );
 }
 
-export function MobileNav() {
+export function MobileNav({ loggedIn }: { loggedIn: boolean }) {
   const t = useTranslations("nav");
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
@@ -77,6 +77,17 @@ export function MobileNav() {
             </Link>
           ))}
         </nav>
+        <div className="px-6 pt-8">
+          <Link
+            href={loggedIn ? "/account" : "/account/login"}
+            onClick={() => setOpen(false)}
+            aria-current={pathname.startsWith("/account") ? "page" : undefined}
+            className="inline-flex items-center gap-2 text-lg font-medium text-black"
+          >
+            <CircleUserRound className="size-5 text-brass-deep" aria-hidden="true" />
+            {loggedIn ? t("account") : t("login")}
+          </Link>
+        </div>
         <div className="px-6 pt-8">
           <p className="mb-2 text-sm text-stone">{t("language")}</p>
           <LanguageSwitcher className="text-base" />

@@ -9,7 +9,10 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { submitWith } from "@/lib/submit-with";
 
-export function EnquiryForm({ productId, defaultMessage }: { productId?: string; defaultMessage?: string }) {
+type Defaults = { name?: string; phone?: string; email?: string; message?: string };
+
+/** `defaults` pre-fills the form, e.g. with the logged-in customer's details. */
+export function EnquiryForm({ productId, defaults = {} }: { productId?: string; defaults?: Defaults }) {
   const t = useTranslations("enquiry");
   const [state, action, pending] = useActionState<EnquiryState, FormData>(submitEnquiry, { status: "idle" });
   const formRef = useRef<HTMLFormElement>(null);
@@ -42,18 +45,18 @@ export function EnquiryForm({ productId, defaultMessage }: { productId?: string;
       <div className="grid gap-5 sm:grid-cols-2">
         <div className="space-y-2">
           <Label htmlFor="enq-name">{t("name")}</Label>
-          <Input id="enq-name" name="name" autoComplete="name" required maxLength={100} className="h-11 bg-white" {...invalid("name")} />
+          <Input id="enq-name" name="name" autoComplete="name" required maxLength={100} defaultValue={defaults.name} className="h-11 bg-white" {...invalid("name")} />
           {error("name")}
         </div>
         <div className="space-y-2">
           <Label htmlFor="enq-phone">{t("phone")}</Label>
-          <Input id="enq-phone" name="phone" type="tel" autoComplete="tel" inputMode="tel" required placeholder="012-345 6789" className="h-11 bg-white" {...invalid("phone")} />
+          <Input id="enq-phone" name="phone" type="tel" autoComplete="tel" inputMode="tel" required placeholder="012-345 6789" defaultValue={defaults.phone} className="h-11 bg-white" {...invalid("phone")} />
           {error("phone")}
         </div>
       </div>
       <div className="space-y-2">
         <Label htmlFor="enq-email">{t("email")}</Label>
-        <Input id="enq-email" name="email" type="email" autoComplete="email" className="h-11 bg-white" {...invalid("email")} />
+        <Input id="enq-email" name="email" type="email" autoComplete="email" defaultValue={defaults.email} className="h-11 bg-white" {...invalid("email")} />
         {error("email")}
       </div>
       <div className="space-y-2">
@@ -64,7 +67,7 @@ export function EnquiryForm({ productId, defaultMessage }: { productId?: string;
           rows={4}
           required
           maxLength={3000}
-          defaultValue={defaultMessage}
+          defaultValue={defaults.message}
           placeholder={t("messagePlaceholder")}
           className="bg-white text-base"
           {...invalid("message")}

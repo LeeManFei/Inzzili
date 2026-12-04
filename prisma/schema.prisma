@@ -28,7 +28,7 @@ enum EnquiryStatus {
   CLOSED
 }
 
-// Admin and staff accounts. Customers do not log in.
+// Admin and staff accounts (customers are in the Customer table).
 model User {
   id           String   @id @default(cuid())
   email        String   @unique
@@ -77,6 +77,7 @@ model Product {
   category      Category       @relation(fields: [categoryId], references: [id], onDelete: Restrict)
   images        ProductImage[]
   enquiries     Enquiry[]
+  wishlistItems WishlistItem[]
   createdAt     DateTime       @default(now())
   updatedAt     DateTime       @updatedAt
 
@@ -109,20 +110,50 @@ model ProductImage {
 }
 
 model Enquiry {
-  id        String        @id @default(cuid())
-  name      String
-  phone     String
-  email     String        @default("")
-  message   String
-  locale    String        @default("en")
-  status    EnquiryStatus @default(NEW)
-  note      String        @default("")
-  productId String?
-  product   Product?      @relation(fields: [productId], references: [id], onDelete: SetNull)
-  createdAt DateTime      @default(now())
-  updatedAt DateTime      @updatedAt
+  id         String        @id @default(cuid())
+  name       String
+  phone      String
+  email      String        @default("")
+  message    String
+  locale     String        @default("en")
+  status     EnquiryStatus @default(NEW)
+  note       String        @default("")
+  productId  String?
+  product    Product?      @relation(fields: [productId], references: [id], onDelete: SetNull)
+  customerId String?
+  customer   Customer?     @relation(fields: [customerId], references: [id], onDelete: SetNull)
+  createdAt  DateTime      @default(now())
+  updatedAt  DateTime      @updatedAt
 
   @@index([status, createdAt])
+  @@index([customerId])
+}
+
+// Customers who register on the website. Kept separate from staff accounts (User),
+// so a customer login can never reach the admin area.
+model Customer {
+  id           String         @id @default(cuid())
+  email        String         @unique
+  name         String
+  phone        String         @default("")
+  passwordHash String
+  active       Boolean        @default(true)
+  wishlist     WishlistItem[]
+  enquiries    Enquiry[]
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
+}
+
+// Products a customer saved to look at later.
+model WishlistItem {
+  id         String   @id @default(cuid())
+  customerId String
+  customer   Customer @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  productId  String
+  product    Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  createdAt  DateTime @default(now())
+
+  @@unique([customerId, productId])
 }
 
 // Company details editable from the admin page (phone, WhatsApp, address...).

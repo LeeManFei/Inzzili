@@ -5,6 +5,7 @@ import { deleteEnquiry } from "@/app/actions/enquiries";
 import { ConfirmDelete } from "@/components/admin/confirm-delete";
 import { EnquiryStatusSelect } from "@/components/admin/enquiry-status-select";
 import { PageHeader } from "@/components/admin/page-header";
+import { Badge } from "@/components/ui/badge";
 import { Link } from "@/i18n/navigation";
 import { localeLabels, type Locale } from "@/i18n/routing";
 import { requireUser } from "@/lib/auth";
@@ -77,7 +78,10 @@ export default async function EnquiriesPage({ params, searchParams }: Props) {
             <li key={e.id} className={cn("rounded-lg border bg-white p-4 sm:p-5", e.status === "NEW" ? "border-brass" : "border-line")}>
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
-                  <p className="font-semibold text-black">{e.name}</p>
+                  <p className="font-semibold text-black">
+                    {e.name}
+                    {e.customerId && <Badge variant="outline" className="ml-2 border-brass text-brass-deep">{t("enquiries.registered")}</Badge>}
+                  </p>
                   <p className="text-sm text-stone">
                     <time dateTime={e.createdAt.toISOString()} title={format.dateTime(e.createdAt, { dateStyle: "medium", timeStyle: "short" })}>
                       {format.relativeTime(e.createdAt)}

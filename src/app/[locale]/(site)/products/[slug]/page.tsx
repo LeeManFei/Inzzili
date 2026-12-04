@@ -8,9 +8,11 @@ import { EnquiryForm } from "@/components/site/enquiry-form";
 import { PriceTag, ProductCard } from "@/components/site/product-card";
 import { ProductGallery } from "@/components/site/product-gallery";
 import { WhatsAppButton } from "@/components/site/whatsapp-button";
+import { WishlistButton } from "@/components/site/wishlist-button";
 import { getPathname, Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { imageUrl, siteUrl, tr } from "@/lib/content";
+import { getCurrentCustomer } from "@/lib/customer-auth";
 import { db } from "@/lib/db";
 import { cardSelect } from "@/lib/queries";
 import { getSettings } from "@/lib/settings";
@@ -47,7 +49,8 @@ export default async function ProductPage({ params }: Props) {
   const product = await getProduct(decodeURIComponent(slug));
   if (!product) notFound();
 
-  const [t, common, nav, stock, settings, related] = await Promise.all([
+  const customer = await getCurrentCustomer();
+  const [t, common, nav, stock, settings, related, savedItem] = await Promise.all([
     getTranslations("product"),
     getTranslations("common"),
     getTranslations("nav"),
@@ -59,6 +62,12 @@ export default async function ProductPage({ params }: Props) {
       take: 4,
       select: cardSelect,
     }),
+    customer
+      ? db.wishlistItem.findUnique({
+          where: { customerId_productId: { customerId: customer.id, productId: product.id } },
+          select: { id: true },
+        })
+      : null,
   ]);
 
   const name = tr(product, "name", locale);
@@ -111,6 +120,7 @@ export default async function ProductPage({ params }: Props) {
               <Phone className="size-4" aria-hidden="true" />
               {common("call")}
             </a>
+            <WishlistButton productId={product.id} slug={product.slug} initialSaved={!!savedItem} loggedIn={!!customer} />
           </div>
 
           {details.length > 0 && (
@@ -139,7 +149,7 @@ export default async function ProductPage({ params }: Props) {
         <section aria-labelledby="enquire" className="rounded-md bg-brass-wash p-6 sm:p-8">
           <h2 id="enquire" className="font-display text-2xl text-black sm:text-3xl">{t("enquireTitle")}</h2>
           <p className="mt-2 mb-6 text-stone">{t("enquireText")}</p>
-          <EnquiryForm productId={product.id} />
+          <EnquiryForm productId={product.id} defaults={customer ?? undefined} />
         </section>
       </div>
 

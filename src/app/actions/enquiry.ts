@@ -2,6 +2,7 @@
 
 import { getLocale } from "next-intl/server";
 import { z } from "zod";
+import { getCurrentCustomer } from "@/lib/customer-auth";
 import { db } from "@/lib/db";
 
 export type EnquiryField = "name" | "phone" | "email" | "message";
@@ -45,8 +46,11 @@ export async function submitEnquiry(_prev: EnquiryState, formData: FormData): Pr
     ? await db.product.findUnique({ where: { id: rawProductId }, select: { id: true } })
     : null;
 
+  // Logged-in customers see their enquiries on their account page.
+  const customer = await getCurrentCustomer();
+
   await db.enquiry.create({
-    data: { ...parsed.data, productId: product?.id ?? null, locale: await getLocale() },
+    data: { ...parsed.data, productId: product?.id ?? null, customerId: customer?.id ?? null, locale: await getLocale() },
   });
 
   return { status: "success" };

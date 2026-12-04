@@ -9,6 +9,7 @@ import {
   Package,
   Settings,
   Tags,
+  UserRoundCheck,
   UserRound,
   Users,
 } from "lucide-react";
@@ -27,6 +28,7 @@ const ITEMS = [
   { href: "/admin/products", key: "products", icon: Package, adminOnly: false },
   { href: "/admin/enquiries", key: "enquiries", icon: Inbox, adminOnly: false },
   { href: "/admin/categories", key: "categories", icon: Tags, adminOnly: true },
+  { href: "/admin/customers", key: "customers", icon: UserRoundCheck, adminOnly: true },
   { href: "/admin/users", key: "users", icon: Users, adminOnly: true },
   { href: "/admin/settings", key: "settings", icon: Settings, adminOnly: true },
   { href: "/admin/account", key: "account", icon: UserRound, adminOnly: false },

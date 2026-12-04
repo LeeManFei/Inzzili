@@ -3,6 +3,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { SectionHeading } from "@/components/site/brand-rule";
 import { EnquiryForm } from "@/components/site/enquiry-form";
 import { WhatsAppButton } from "@/components/site/whatsapp-button";
+import { getCurrentCustomer } from "@/lib/customer-auth";
 import { getSettings, mapEmbed, openingHours } from "@/lib/settings";
 
 type Props = { params: Promise<{ locale: string }> };
@@ -16,7 +17,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function ContactPage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const [t, common, settings] = await Promise.all([getTranslations("contact"), getTranslations("common"), getSettings()]);
+  const [t, common, settings, customer] = await Promise.all([
+    getTranslations("contact"),
+    getTranslations("common"),
+    getSettings(),
+    getCurrentCustomer(),
+  ]);
 
   const socials = [
     { label: "Facebook", href: settings.facebook },
@@ -83,7 +89,7 @@ export default async function ContactPage({ params }: Props) {
 
         <section aria-labelledby="form-title" className="h-fit rounded-md bg-brass-wash p-6 sm:p-8">
           <h2 id="form-title" className="mb-6 font-display text-2xl text-black sm:text-3xl">{t("formTitle")}</h2>
-          <EnquiryForm />
+          <EnquiryForm defaults={customer ?? undefined} />
         </section>
       </div>
     </div>

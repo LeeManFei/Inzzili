@@ -1,22 +1,36 @@
 import { NextResponse, type NextRequest } from "next/server";
 import createIntlMiddleware from "next-intl/middleware";
 import { routing } from "./i18n/routing";
-import { SESSION_COOKIE, verifySession } from "./lib/session";
+import { CUSTOMER_COOKIE, SESSION_COOKIE, verifyCustomerSession, verifySession } from "./lib/session";
 
 const intl = createIntlMiddleware(routing);
-const adminPath = new RegExp(`^/(${routing.locales.join("|")})/admin(/|$)`);
+const locales = routing.locales.join("|");
+const adminPath = new RegExp(`^/(${locales})/admin(/|$)`);
+// The customer account area, except its login and register pages.
+const accountPath = new RegExp(`^/(${locales})/account(?!/(login|register)(/|$))(/|$)`);
 
 export default async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
-  const match = pathname.match(adminPath);
 
-  // Quick gate for the admin area. Each admin page and action also checks the user itself.
-  if (match) {
+  // Quick gates. Every page and action also checks the login itself.
+  const admin = pathname.match(adminPath);
+  if (admin) {
     const session = await verifySession(request.cookies.get(SESSION_COOKIE)?.value);
     if (!session) {
       const url = request.nextUrl.clone();
-      url.pathname = `/${match[1]}/login`;
+      url.pathname = `/${admin[1]}/login`;
       url.search = "";
+      return NextResponse.redirect(url);
+    }
+  }
+
+  const account = pathname.match(accountPath);
+  if (account) {
+    const session = await verifyCustomerSession(request.cookies.get(CUSTOMER_COOKIE)?.value);
+    if (!session) {
+      const url = request.nextUrl.clone();
+      url.pathname = `/${account[1]}/account/login`;
+      url.search = `?next=${encodeURIComponent(pathname.slice(account[1].length + 1) || "/account")}`;
       return NextResponse.redirect(url);
     }
   }

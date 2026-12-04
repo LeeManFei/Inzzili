@@ -17,7 +17,9 @@
     "closeMenu": "Close menu",
     "language": "Language",
     "skip": "Skip to content",
-    "main": "Main"
+    "main": "Main",
+    "account": "My account",
+    "login": "Log in"
   },
   "common": {
     "whatsapp": "WhatsApp us",
@@ -156,7 +158,8 @@
       "account": "My account",
       "viewSite": "View website",
       "logout": "Log out",
-      "openMenu": "Open menu"
+      "openMenu": "Open menu",
+      "customers": "Customers"
     },
     "roles": {
       "ADMIN": "Admin",
@@ -289,7 +292,8 @@
       "deleteTitle": "Delete this enquiry?",
       "deleteText": "The enquiry from {name} will be removed for good.",
       "deleted": "Enquiry deleted",
-      "replyText": "Hi {name}, this is Inzzili replying to your enquiry."
+      "replyText": "Hi {name}, this is Inzzili replying to your enquiry.",
+      "registered": "Registered customer"
     },
     "enquiryStatus": {
       "NEW": "New",
@@ -351,6 +355,89 @@
       "wrongCurrent": "Your current password is wrong.",
       "mismatch": "The new passwords don't match.",
       "short": "The new password must be at least 8 characters."
+    },
+    "customers": {
+      "title": "Customers",
+      "intro": "People who created an account on the website.",
+      "name": "Customer",
+      "joined": "Joined",
+      "activity": "Activity",
+      "enquiryCount": "{count, plural, =0 {No enquiries} one {# enquiry} other {# enquiries}}",
+      "savedCount": "{count, plural, =0 {nothing saved} one {# saved} other {# saved}}",
+      "status": "Status",
+      "active": "Active",
+      "inactive": "Deactivated",
+      "deactivate": "Deactivate",
+      "activate": "Activate",
+      "resetPassword": "Reset password",
+      "resetTitle": "Reset password for {name}",
+      "newPassword": "New password",
+      "passwordChanged": "Password changed",
+      "updated": "Customer updated",
+      "passwordShort": "The password must be at least 8 characters.",
+      "empty": "No customers have registered yet.",
+      "search": "Search by name, email or phone"
     }
+  },
+  "account": {
+    "login": "Log in",
+    "register": "Create account",
+    "myAccount": "My account",
+    "logout": "Log out",
+    "loginTitle": "Log in to your account",
+    "loginIntro": "Save furniture you like and keep track of your enquiries.",
+    "registerTitle": "Create an account",
+    "registerIntro": "It's free. Save furniture you like and see the status of your enquiries in one place.",
+    "name": "Name",
+    "email": "Email",
+    "phone": "Phone number",
+    "password": "Password",
+    "passwordHint": "At least 8 characters.",
+    "confirmPassword": "Confirm password",
+    "loginSubmit": "Log in",
+    "loggingIn": "Logging in…",
+    "registerSubmit": "Create account",
+    "registering": "Creating account…",
+    "noAccount": "New here?",
+    "haveAccount": "Already have an account?",
+    "loginError": "Wrong email or password.",
+    "forgot": "Forgot your password? Message us on WhatsApp and we'll reset it for you.",
+    "errors": {
+      "nameRequired": "Enter your name.",
+      "emailInvalid": "Enter a valid email.",
+      "emailTaken": "An account with this email already exists. Log in instead.",
+      "phoneInvalid": "Enter a phone number we can call or WhatsApp.",
+      "passwordShort": "Use at least 8 characters.",
+      "passwordMismatch": "The passwords don't match.",
+      "wrongCurrent": "Your current password is wrong.",
+      "form": "Check the highlighted fields."
+    },
+    "greeting": "Hello, {name}",
+    "accountIntro": "Your saved furniture, enquiries and details.",
+    "wishlistTitle": "Saved furniture",
+    "wishlistEmpty": "Nothing saved yet. Tap “Save” on a product to keep it here.",
+    "browse": "Browse products",
+    "enquiriesTitle": "My enquiries",
+    "enquiriesEmpty": "No enquiries yet. Ask about a product and you'll see it here.",
+    "general": "General enquiry",
+    "status": {
+      "NEW": "Received",
+      "CONTACTED": "We've contacted you",
+      "CLOSED": "Closed"
+    },
+    "profileTitle": "Your details",
+    "saveProfile": "Save details",
+    "profileSaved": "Details saved",
+    "passwordTitle": "Change password",
+    "currentPassword": "Current password",
+    "newPassword": "New password",
+    "changePassword": "Change password",
+    "passwordChanged": "Password changed",
+    "saving": "Saving…",
+    "save": "Save",
+    "saved": "Saved",
+    "removeSaved": "Remove {name} from saved",
+    "addedToWishlist": "Saved to your account",
+    "removedFromWishlist": "Removed from saved"
   }
 }

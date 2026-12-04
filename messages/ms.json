@@ -17,7 +17,9 @@
     "closeMenu": "Tutup menu",
     "language": "Bahasa",
     "skip": "Langkau ke kandungan",
-    "main": "Utama"
+    "main": "Utama",
+    "account": "Akaun saya",
+    "login": "Log masuk"
   },
   "common": {
     "whatsapp": "WhatsApp kami",
@@ -156,7 +158,8 @@
       "account": "Akaun saya",
       "viewSite": "Lihat laman web",
       "logout": "Log keluar",
-      "openMenu": "Buka menu"
+      "openMenu": "Buka menu",
+      "customers": "Pelanggan"
     },
     "roles": {
       "ADMIN": "Admin",
@@ -289,7 +292,8 @@
       "deleteTitle": "Padam pertanyaan ini?",
       "deleteText": "Pertanyaan daripada {name} akan dibuang terus.",
       "deleted": "Pertanyaan dipadam",
-      "replyText": "Hai {name}, ini Inzzili membalas pertanyaan anda."
+      "replyText": "Hai {name}, ini Inzzili membalas pertanyaan anda.",
+      "registered": "Pelanggan berdaftar"
     },
     "enquiryStatus": {
       "NEW": "Baharu",
@@ -351,6 +355,89 @@
       "wrongCurrent": "Kata laluan semasa anda salah.",
       "mismatch": "Kata laluan baharu tidak sepadan.",
       "short": "Kata laluan baharu mesti sekurang-kurangnya 8 aksara."
+    },
+    "customers": {
+      "title": "Pelanggan",
+      "intro": "Orang yang mendaftar akaun di laman web.",
+      "name": "Pelanggan",
+      "joined": "Mendaftar",
+      "activity": "Aktiviti",
+      "enquiryCount": "{count, plural, =0 {Tiada pertanyaan} other {# pertanyaan}}",
+      "savedCount": "{count, plural, =0 {tiada simpanan} other {# disimpan}}",
+      "status": "Status",
+      "active": "Aktif",
+      "inactive": "Dinyahaktifkan",
+      "deactivate": "Nyahaktifkan",
+      "activate": "Aktifkan",
+      "resetPassword": "Set semula kata laluan",
+      "resetTitle": "Set semula kata laluan untuk {name}",
+      "newPassword": "Kata laluan baharu",
+      "passwordChanged": "Kata laluan ditukar",
+      "updated": "Pelanggan dikemas kini",
+      "passwordShort": "Kata laluan mesti sekurang-kurangnya 8 aksara.",
+      "empty": "Belum ada pelanggan yang mendaftar.",
+      "search": "Cari ikut nama, e-mel atau telefon"
     }
+  },
+  "account": {
+    "login": "Log masuk",
+    "register": "Daftar akaun",
+    "myAccount": "Akaun saya",
+    "logout": "Log keluar",
+    "loginTitle": "Log masuk ke akaun anda",
+    "loginIntro": "Simpan perabot yang anda suka dan ikuti status pertanyaan anda.",
+    "registerTitle": "Daftar akaun",
+    "registerIntro": "Percuma. Simpan perabot yang anda suka dan lihat status pertanyaan anda di satu tempat.",
+    "name": "Nama",
+    "email": "E-mel",
+    "phone": "Nombor telefon",
+    "password": "Kata laluan",
+    "passwordHint": "Sekurang-kurangnya 8 aksara.",
+    "confirmPassword": "Sahkan kata laluan",
+    "loginSubmit": "Log masuk",
+    "loggingIn": "Sedang log masuk…",
+    "registerSubmit": "Daftar akaun",
+    "registering": "Sedang mendaftar…",
+    "noAccount": "Pengguna baharu?",
+    "haveAccount": "Sudah ada akaun?",
+    "loginError": "E-mel atau kata laluan salah.",
+    "forgot": "Lupa kata laluan? Hantar mesej kepada kami di WhatsApp dan kami akan set semula untuk anda.",
+    "errors": {
+      "nameRequired": "Masukkan nama anda.",
+      "emailInvalid": "Masukkan e-mel yang sah.",
+      "emailTaken": "Akaun dengan e-mel ini sudah wujud. Sila log masuk.",
+      "phoneInvalid": "Masukkan nombor telefon yang boleh kami hubungi atau WhatsApp.",
+      "passwordShort": "Gunakan sekurang-kurangnya 8 aksara.",
+      "passwordMismatch": "Kata laluan tidak sepadan.",
+      "wrongCurrent": "Kata laluan semasa anda salah.",
+      "form": "Semak ruangan yang ditanda."
+    },
+    "greeting": "Hai, {name}",
+    "accountIntro": "Perabot simpanan, pertanyaan dan butiran anda.",
+    "wishlistTitle": "Perabot simpanan",
+    "wishlistEmpty": "Belum ada yang disimpan. Tekan “Simpan” pada produk untuk menyimpannya di sini.",
+    "browse": "Lihat produk",
+    "enquiriesTitle": "Pertanyaan saya",
+    "enquiriesEmpty": "Belum ada pertanyaan. Tanya tentang produk dan ia akan dipaparkan di sini.",
+    "general": "Pertanyaan umum",
+    "status": {
+      "NEW": "Diterima",
+      "CONTACTED": "Kami telah menghubungi anda",
+      "CLOSED": "Selesai"
+    },
+    "profileTitle": "Butiran anda",
+    "saveProfile": "Simpan butiran",
+    "profileSaved": "Butiran disimpan",
+    "passwordTitle": "Tukar kata laluan",
+    "currentPassword": "Kata laluan semasa",
+    "newPassword": "Kata laluan baharu",
+    "changePassword": "Tukar kata laluan",
+    "passwordChanged": "Kata laluan ditukar",
+    "saving": "Menyimpan…",
+    "save": "Simpan",
+    "saved": "Disimpan",
+    "removeSaved": "Buang {name} daripada simpanan",
+    "addedToWishlist": "Disimpan ke akaun anda",
+    "removedFromWishlist": "Dibuang daripada simpanan"
   }
 }
