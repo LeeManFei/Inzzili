@@ -88,7 +88,7 @@
   }
 }
 
-/* The three stripes under "ANA" in the logo, used to mark the start of a section. */
+/* The three stripes from the logo, used to mark the start of a section. */
 .brand-rule {
   display: grid;
   gap: 3px;

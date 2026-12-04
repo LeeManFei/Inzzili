@@ -1,4 +1,4 @@
-# ANA Pusat Perabot Inzzili 網站
+# Inzzili Sdn Bhd 網站
 
 Inzzili Sdn Bhd 的家具展示網站。客戶可以瀏覽產品，再通過 WhatsApp 或詢問表單聯絡公司。網站沒有網上付款功能。
 

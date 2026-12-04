@@ -1,11 +1,11 @@
 {
   "meta": {
-    "title": "ANA Pusat Perabot Inzzili",
-    "description": "Sofas, beds, dining sets and storage from ANA Pusat Perabot Inzzili. Browse our furniture and ask us on WhatsApp."
+    "title": "Inzzili Sdn Bhd",
+    "description": "Sofas, beds, dining sets and storage from Inzzili Sdn Bhd. Browse our furniture and ask us on WhatsApp."
   },
   "brand": {
-    "line1": "ANA Pusat Perabot",
-    "line2": "Inzzili",
+    "name": "Inzzili",
+    "suffix": "Sdn Bhd",
     "company": "Inzzili Sdn Bhd"
   },
   "nav": {
@@ -110,7 +110,7 @@
   },
   "about": {
     "title": "About us",
-    "lead": "ANA Pusat Perabot Inzzili is a furniture centre run by Inzzili Sdn Bhd. We help Malaysian families furnish their homes, one room at a time.",
+    "lead": "Inzzili Sdn Bhd is a furniture company in Malaysia. We help families furnish their homes, one room at a time.",
     "p1": "Our showroom brings together sofas, beds, dining sets, wardrobes and more, so you can compare styles and sizes in one visit.",
     "p2": "Not sure what fits your space? Send us your room size on WhatsApp and we'll suggest pieces that suit your home and budget.",
     "p3": "We arrange delivery and installation, so your new furniture arrives ready to use.",
