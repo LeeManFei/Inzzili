@@ -46,10 +46,9 @@ export default async function ProductPage({ params }: Props) {
   const { locale, slug } = await params;
   setRequestLocale(locale);
 
-  const product = await getProduct(decodeURIComponent(slug));
+  const [product, customer] = await Promise.all([getProduct(decodeURIComponent(slug)), getCurrentCustomer()]);
   if (!product) notFound();
 
-  const customer = await getCurrentCustomer();
   const [t, common, nav, stock, settings, related, savedItem] = await Promise.all([
     getTranslations("product"),
     getTranslations("common"),

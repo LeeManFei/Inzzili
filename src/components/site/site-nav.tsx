@@ -6,7 +6,6 @@ import { useState } from "react";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { Link, usePathname } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
-import { LanguageSwitcher } from "./language-switcher";
 
 const LINKS = [
   { href: "/", key: "home" },
@@ -87,10 +86,6 @@ export function MobileNav({ loggedIn }: { loggedIn: boolean }) {
             <CircleUserRound className="size-5 text-brass-deep" aria-hidden="true" />
             {loggedIn ? t("account") : t("login")}
           </Link>
-        </div>
-        <div className="px-6 pt-8">
-          <p className="mb-2 text-sm text-stone">{t("language")}</p>
-          <LanguageSwitcher className="text-base" />
         </div>
       </SheetContent>
     </Sheet>

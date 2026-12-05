@@ -26,7 +26,8 @@
     "askWhatsapp": "WhatsApp 询问",
     "viewAll": "查看全部产品",
     "priceOnRequest": "询问价格",
-    "call": "打电话给我们"
+    "call": "打电话给我们",
+    "loading": "正在加载…"
   },
   "stock": {
     "IN_STOCK": "有现货",

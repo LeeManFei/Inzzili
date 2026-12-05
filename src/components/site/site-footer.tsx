@@ -27,7 +27,7 @@ export async function SiteFooter() {
         <div className="space-y-6">
           <LogoLockup inverted />
           <BrandRule />
-          <LanguageSwitcher inverted />
+          <LanguageSwitcher inverted align="start" className="-ml-2" />
         </div>
 
         <div>

@@ -23,7 +23,7 @@ export async function SiteHeader() {
         <LogoLockup />
         <DesktopNav />
         <div className="flex items-center gap-4">
-          <LanguageSwitcher className="hidden lg:flex" />
+          <LanguageSwitcher />
           <Link
             href={customer ? "/account" : "/account/login"}
             title={accountLabel}

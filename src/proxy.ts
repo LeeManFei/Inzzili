@@ -1,4 +1,4 @@
-import { NextResponse, type NextRequest } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 import createIntlMiddleware from "next-intl/middleware";
 import { routing } from "./i18n/routing";
 import { CUSTOMER_COOKIE, SESSION_COOKIE, verifyCustomerSession, verifySession } from "./lib/session";
@@ -35,7 +35,11 @@ export default async function proxy(request: NextRequest) {
     }
   }
 
-  return intl(request);
+  // Start first-time visitors in English instead of guessing from their browser's
+  // language. A language they pick from the menu is still remembered by next-intl.
+  const headers = new Headers(request.headers);
+  headers.set("accept-language", "en");
+  return intl(new NextRequest(request, { headers }));
 }
 
 export const config = {

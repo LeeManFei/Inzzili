@@ -11,7 +11,8 @@ function createClient() {
   return new PrismaClient({ adapter: new PrismaPg({ connectionString }) });
 }
 
-// Reuse one client during development so hot reloads don't open new connections.
+// One client (and one connection pool) per server process. Next.js can load this
+// file more than once (pages and API routes are bundled separately, and hot reloads
+// re-run it), so the client is kept on globalThis instead of in the module.
 export const db = globalForPrisma.prisma ?? createClient();
-
-if (process.env.NODE_ENV !== "production") globalForPrisma.prisma = db;
+globalForPrisma.prisma = db;

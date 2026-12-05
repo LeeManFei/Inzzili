@@ -6,6 +6,9 @@ export type Locale = (typeof locales)[number];
 export const routing = defineRouting({
   locales,
   defaultLocale: "en",
+  // A language picked from the menu is remembered for a year.
+  // (src/proxy.ts makes first-time visitors start in English.)
+  localeCookie: { maxAge: 60 * 60 * 24 * 365 },
 });
 
 // Labels shown in the language switcher.

@@ -94,7 +94,8 @@ src/
 
 ### 1. 建立 Neon 數據庫
 
-1. 到 <https://neon.tech> 註冊，新建一個 project。Region 選 **Singapore (AWS ap-southeast-1)**，離馬來西亞最近。
+1. 到 <https://neon.tech> 註冊，新建一個 project。Region 選 **AWS US East 2 (Ohio)**。
+   - 為什麼不選新加坡？Netlify 免費版的服務器固定在美國俄亥俄州（改地區要付費）。網站每打開一頁要查幾次數據庫，數據庫放在新加坡的話，每次查詢都要橫跨太平洋，頁面會慢大約 1 秒。數據庫和服務器放在同一個地方，查詢幾乎不花時間。
 2. 在 **Connection details** 複製兩個連接字串：
    - **Pooled connection**，之後填到 `DATABASE_URL`
    - **Direct connection**（取消勾選 “Pooled”），之後填到 `DIRECT_URL`

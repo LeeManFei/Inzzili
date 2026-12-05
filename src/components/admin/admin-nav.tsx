@@ -73,7 +73,7 @@ function NavContent({ user, newEnquiries, onNavigate }: { user: CurrentUser; new
           <p className="truncate font-medium">{user.name}</p>
           <p className="text-sm text-white/60">{t(`roles.${user.role}`)}</p>
         </div>
-        <LanguageSwitcher inverted />
+        <LanguageSwitcher inverted align="start" className="-ml-2" />
         <div className="flex flex-col gap-1 text-sm">
           <Link href="/" target="_blank" className="flex items-center gap-2 py-1 text-white/70 hover:text-white">
             <ExternalLink className="size-4" aria-hidden="true" /> {t("nav.viewSite")}

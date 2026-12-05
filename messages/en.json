@@ -26,7 +26,8 @@
     "askWhatsapp": "Ask on WhatsApp",
     "viewAll": "View all products",
     "priceOnRequest": "Ask for price",
-    "call": "Call us"
+    "call": "Call us",
+    "loading": "Loading…"
   },
   "stock": {
     "IN_STOCK": "In stock",

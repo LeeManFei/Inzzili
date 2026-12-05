@@ -26,7 +26,8 @@
     "askWhatsapp": "Tanya di WhatsApp",
     "viewAll": "Lihat semua produk",
     "priceOnRequest": "Tanya harga",
-    "call": "Telefon kami"
+    "call": "Telefon kami",
+    "loading": "Memuatkan…"
   },
   "stock": {
     "IN_STOCK": "Ada stok",
