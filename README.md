@@ -26,11 +26,10 @@ Inzzili Sdn Bhd 的家具展示網站。客戶可以瀏覽產品，再通過 Wha
 
 第一次需要先運行 `npm install`。
 
-每次開機後：
+之後每次只要：
 
 ```bash
-npm run db:dev     # 啟動本地數據庫（在背景運行）
-npm run dev        # 啟動網站
+npm run dev        # 會先自動啟動本地數據庫（已經在運行就跳過），再啟動網站
 ```
 
 然後打開：
